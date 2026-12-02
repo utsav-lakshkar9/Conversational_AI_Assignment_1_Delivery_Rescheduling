@@ -1,0 +1,11 @@
+scikit-learn
+pandas 
+numpy
+spacy 
+dateparser
+matplotlib
+pytest 
+pytest-cov
+black 
+flake8 
+isort

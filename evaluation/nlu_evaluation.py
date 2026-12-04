@@ -4,10 +4,6 @@ from datetime import date, timedelta
 from pathlib import Path
 from time import perf_counter
 
-import matplotlib
-
-matplotlib.use("Agg")
-
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -19,6 +15,9 @@ from sklearn.metrics import (
 )
 
 from nlu.nlu_pipeline import NLUPipeline
+
+# Use a non-interactive backend for report generation.
+plt.switch_backend("Agg")
 
 ROOT_DIR = Path(__file__).resolve().parents[1]
 

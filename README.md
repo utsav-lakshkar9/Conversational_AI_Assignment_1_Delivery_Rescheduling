@@ -164,7 +164,7 @@ flowchart TD
     D --> E[ML Intent Classification]
     D --> F[Entity Extraction]
 
-    E --> G[Rule-Based Intent Refinement]
+    E --> G[Rule-Based Intent Refinement and Confirmation Guard]
     F --> H[Entity Normalization and Validation]
 
     G --> I[Unified NLU Output]
@@ -196,7 +196,7 @@ flowchart TD
 | Evaluation | Component and system-level evaluation | All Members |
 
 The architecture represents the intended integrated system.
-Individual components are being developed on separate feature branches.
+The NLU component is implemented and evaluated on its feature branch. Integrated system behavior remains to be verified.
 
 ---
 
@@ -262,6 +262,9 @@ Conversational_AI_Assignment_1_Delivery_Rescheduling/
 │
 ├── data/
 │   ├── nlu_examples.json
+│   ├── nlu_edge_cases.json
+│   ├── nlu_timeslot_evaluation.json
+│   ├── nlu_unseen_evaluation.json
 │   └── nlu_splits/
 │       ├── train.json
 │       ├── validation.json
@@ -278,8 +281,19 @@ Conversational_AI_Assignment_1_Delivery_Rescheduling/
 │       └── intent_metadata.json
 │
 ├── evaluation/
+│   ├── nlu_evaluation.py
+│   ├── nlu_supplemental_evaluation.py
 │   └── nlu_results/
-│       └── model_comparison.json
+│       ├── model_comparison.json
+│       ├── evaluation_summary.json
+│       ├── v1_baseline/
+│       ├── v2_refined/
+│       ├── supplemental/
+│       ├── qa_baseline/
+│       ├── plots/
+│       ├── unit_test_results.xml
+│       ├── coverage_core.json
+│       └── coverage_combined.json
 │
 ├── mocks/
 │   └── __init__.py
@@ -291,7 +305,13 @@ Conversational_AI_Assignment_1_Delivery_Rescheduling/
 │   ├── test_date_parser.py
 │   ├── test_entity_extractor.py
 │   ├── test_intent_rules.py
-│   └── test_nlu_pipeline.py
+│   ├── test_nlu_pipeline.py
+│   ├── test_nlu_evaluation.py
+│   ├── test_nlu_regression.py
+│   ├── test_nlu_confirmation.py
+│   ├── test_intent_classifier_lifecycle.py
+│   ├── test_nlu_quality_assurance.py
+│   └── test_nlu_supplemental_evaluation.py
 │
 ├── demo/
 │   └── demo_nlu.py
@@ -335,7 +355,11 @@ cd Conversational_AI_Assignment_1_Delivery_Rescheduling
 ```
 
 The repository is private. Ensure that the required GitHub access
-has been granted before cloning.
+has been granted before cloning. For the standalone NLU instructions, switch to the NLU branch before installing dependencies:
+
+```bash
+git switch feature/nlu-pipeline
+```
 
 ### 8.3 Create a Virtual Environment
 
@@ -657,7 +681,7 @@ Two complementary TF-IDF feature representations are combined.
 | Feature Combination | Scikit-learn FeatureUnion |
 | Term Frequency Scaling | Sublinear TF |
 
-Word features capture semantic patterns and common phrases.
+Word features capture lexical patterns and common phrases.
 
 Character features help capture spelling variations and partial
 word patterns.
@@ -708,8 +732,7 @@ validation macro F1-score than Multinomial Naive Bayes.
 
 These results represent the initial machine learning baseline.
 
-Final held-out test performance and hybrid NLU performance
-will be reported after the evaluation phase.
+Final held-out and hybrid results are reported in Section 27. Validation results above are not held-out test results.
 
 ### 14.6 Train the Models
 
@@ -837,6 +860,8 @@ domain-specific information required for delivery operations.
 These are the current NLU mappings and must remain consistent
 with the backend delivery slot configuration.
 
+Explicit `between ... and ...` time ranges and 24-hour ranges are supported. Time expressions are separated from date extraction, and standalone greetings such as `Good morning` do not populate delivery slots.
+
 ### 16.3 Multi-Entity Extraction
 
 Input:
@@ -905,7 +930,7 @@ including:
 - Explicit cancellations.
 - Greetings.
 
-When no rule matches, the machine learning prediction is retained.
+When no rule matches, the ML prediction is retained except for ML-only `confirm` predictions, which are converted to `unknown`. Explicit deterministic confirmation rules are required for a final `confirm` intent.
 
 ### Hybrid Classification Workflow
 
@@ -918,16 +943,18 @@ flowchart TD
     C --> F{Rule Matched?}
     E --> F
     F -->|Yes| G[Rule-Based Intent]
-    F -->|No| H[ML Intent]
+    F -->|No| H{ML predicts confirm?}
+    H -->|Yes| U[Return unknown]
+    H -->|No| V[Use ML intent]
     G --> I[Final NLU Output]
-    H --> I
+    U --> I
+    V --> I
 ```
 
 The original ML prediction is retained for diagnostic purposes
 and subsequent performance comparison.
 
-The hybrid approach has been implemented. Its performance
-improvement over the ML baseline is yet to be measured.
+The final hybrid approach improves held-out accuracy from 60.64% to 69.15%. The confirmation guard intentionally rejects ML-only confirmations; dialogue-level authorization is still required.
 
 ---
 
@@ -1027,7 +1054,7 @@ The actual output also includes additional diagnostic fields.
 | entity_details | dictionary | Raw values, normalized values and statuses |
 | entity_issues | dictionary | Invalid, ambiguous or past-date entities |
 
-Rule-based predictions return null for the confidence field.
+Rule-based predictions and confirmation-guard decisions return null for the confidence field. The guard retains `intent_source = "rule"`, `ml_intent = "confirm"` and the original ML confidence when it returns `unknown`.
 
 The ml_confidence field is retained regardless of the final
 intent source.
@@ -1161,7 +1188,7 @@ Integration guidelines:
 - Revoke previous confirmation when relevant details change.
 - Verify backend success before reporting successful rescheduling.
 
-A confirm intent alone does not authorize a backend write operation.
+A confirm intent alone does not authorize a backend write operation. Never use `ml_intent` as authorization. Require a pending request, explicit confirmation of the current validated details, and invalidate confirmation on any relevant correction. Verify availability and backend success before reporting a completed operation.
 
 Confirmation must be interpreted in the appropriate dialogue state
 and associated with the exact delivery details being confirmed.
@@ -1351,88 +1378,68 @@ backend delivery operations.
 
 ---
 
-## 24. Unit Testing
+## 24. Unit Testing and Code Coverage
 
-Pytest is used to validate individual NLU modules.
+The committed JUnit report records **272 tests passed**, zero failures, errors or skips, in 1.471 seconds on the local development machine. This is component-level evidence, not an integrated system test result.
 
-### Implemented NLU Test Files
+### 24.1 Run the complete NLU test suite
 
-| Test File | Purpose |
-|-----------|---------|
-| test_preprocessing.py | Text normalization and preprocessing |
-| test_intent_classifier.py | ML classifier and prediction interface |
-| test_date_parser.py | Date extraction and normalization |
-| test_entity_extractor.py | Entity extraction and validation |
-| test_intent_rules.py | Deterministic intent rules |
-| test_nlu_pipeline.py | Unified NLU integration |
-
-### 24.1 Run Individual Module Tests
+Run from the repository root using Bash or Zsh. The trained model artifacts must be present.
 
 ```bash
-python -m pytest tests/test_preprocessing.py -v
-
-python -m pytest tests/test_intent_classifier.py -v
-
-python -m pytest tests/test_date_parser.py -v
-
-python -m pytest tests/test_entity_extractor.py -v
-
-python -m pytest tests/test_intent_rules.py -v
-
-python -m pytest tests/test_nlu_pipeline.py -v
+NLU_TESTS=(
+    tests/test_preprocessing.py
+    tests/test_intent_classifier.py
+    tests/test_date_parser.py
+    tests/test_entity_extractor.py
+    tests/test_intent_rules.py
+    tests/test_nlu_pipeline.py
+    tests/test_nlu_evaluation.py
+    tests/test_nlu_regression.py
+    tests/test_nlu_confirmation.py
+    tests/test_intent_classifier_lifecycle.py
+    tests/test_nlu_quality_assurance.py
+    tests/test_nlu_supplemental_evaluation.py
+)
+python -m pytest "${NLU_TESTS[@]}" -v
+python -m pytest "${NLU_TESTS[@]}" --junitxml=evaluation/nlu_results/unit_test_results.xml
 ```
 
-### 24.2 Run All NLU Tests
+The suite covers preprocessing, classification, date and entity validation, hybrid rules, pipeline integration, regression scenarios, explicit confirmation protection, isolated model training and persistence, and evaluation report generation. Lifecycle tests use temporary artifacts rather than replacing the committed model.
+
+### 24.2 Core and combined coverage
 
 ```bash
-python -m pytest \
-    tests/test_preprocessing.py \
-    tests/test_intent_classifier.py \
-    tests/test_date_parser.py \
-    tests/test_entity_extractor.py \
-    tests/test_intent_rules.py \
-    tests/test_nlu_pipeline.py \
-    -v
-```
+python -m pytest "${NLU_TESTS[@]}" \
+    --cov=nlu --cov-report=term-missing \
+    --cov-report=xml:evaluation/nlu_results/coverage_core.xml \
+    --cov-report=json:evaluation/nlu_results/coverage_core.json \
+    --cov-report=html:evaluation/nlu_results/coverage_core \
+    --cov-fail-under=85
 
-The trained model artifacts must be available before running
-the real-model integration tests.
-
-If required, regenerate them using:
-
-```bash
-python -m nlu.intent_classifier
-```
-
-### 24.3 Generate Code Coverage
-
-```bash
-python -m pytest \
-    tests/test_preprocessing.py \
-    tests/test_intent_classifier.py \
-    tests/test_date_parser.py \
-    tests/test_entity_extractor.py \
-    tests/test_intent_rules.py \
-    tests/test_nlu_pipeline.py \
-    --cov=nlu \
+python -m pytest "${NLU_TESTS[@]}" \
+    --cov=nlu --cov=evaluation.nlu_evaluation \
+    --cov=evaluation.nlu_supplemental_evaluation \
     --cov-report=term-missing \
-    --cov-report=html:evaluation/nlu_results/coverage
+    --cov-report=xml:evaluation/nlu_results/coverage.xml \
+    --cov-report=json:evaluation/nlu_results/coverage_combined.json
 ```
 
-Generated HTML report:
+| Module | Before QA | After QA |
+|---|---:|---:|
+| Intent classifier | 48.31% | 91.53% |
+| Date parser | 80.00% | 86.36% |
+| Entity extractor | 84.62% | 85.47% |
+| Intent rules | 96.36% | 96.36% |
+| NLU pipeline | 80.49% | 80.49% |
+| Preprocessing | 70.97% | 70.97% |
+| **Core NLU** | **74.58%** | **87.08%** |
+| Original evaluation | 41.98% | 48.47% |
+| Supplemental evaluation | Not measured | 99.21% |
 
-```text
-evaluation/nlu_results/coverage/index.html
-```
+Core coverage: 411/472 statements. Combined coverage: 663/860 statements (77.09%). These are statement coverage results, not branch coverage. The proposed 85% core target was achieved; individual module coverage is not uniformly above 85%.
 
-Open the coverage report on macOS:
-
-```bash
-open evaluation/nlu_results/coverage/index.html
-```
-
-Final unit test counts and coverage results will be recorded
-after the complete NLU evaluation.
+Evidence: [JUnit report](evaluation/nlu_results/unit_test_results.xml), [core coverage](evaluation/nlu_results/coverage_core.json), [combined coverage](evaluation/nlu_results/coverage_combined.json).
 
 ---
 
@@ -1444,7 +1451,7 @@ Python coding standards.
 ### 25.1 Organize Imports
 
 ```bash
-isort --profile black nlu/ scripts/ tests/ demo/
+isort --profile black nlu/ scripts/ tests/ demo/ evaluation/ evaluation/
 ```
 
 ### 25.2 Format Python Code
@@ -1456,19 +1463,19 @@ black nlu/ scripts/ tests/ demo/
 ### 25.3 Run Linting
 
 ```bash
-flake8 nlu/ scripts/ tests/ demo/
+flake8 nlu/ scripts/ tests/ demo/ evaluation/
 ```
 
 ### 25.4 Verify Formatting
 
 ```bash
-black --check nlu/ scripts/ tests/ demo/
+black --check nlu/ scripts/ tests/ demo/ evaluation/
 ```
 
 ### 25.5 Verify Import Organization
 
 ```bash
-isort --profile black --check-only nlu/ scripts/ tests/ demo/
+isort --profile black --check-only nlu/ scripts/ tests/ demo/ evaluation/
 ```
 
 During independent development, restrict these commands to files
@@ -1523,8 +1530,7 @@ python -m nlu.nlu_pipeline
 python -m demo.demo_nlu
 ```
 
-Dataset generation, splitting and model training are development
-operations and do not need to be repeated for every inference request.
+Dataset generation, splitting and model training are development operations and do not need to be repeated for inference. Use the committed model for reproducibility; retraining may overwrite the existing model and comparison artifacts. For final evaluation, run the two evaluation commands in Section 27.
 
 When the trained model is already available, the standalone
 demonstration can be executed directly.
@@ -1535,69 +1541,86 @@ python -m demo.demo_nlu
 
 ---
 
-## 27. Evaluation Strategy
+## 27. Final NLU Evaluation
 
-The NLU component will be evaluated using both quantitative
-performance metrics and functional tests.
+### 27.1 Evaluation methodology
 
-### 27.1 Intent Classification Metrics
+The original 94-record template-group-held-out synthetic test set compares ML and hybrid predictions. The reference date is fixed at 2026-12-04. Entity gold values are normalized independently of the extractor. Exact-value entity scoring counts incorrect non-null values as both false positives and false negatives.
 
-- Accuracy.
-- Precision.
-- Recall.
-- Macro F1-score.
-- Weighted F1-score.
-- Intent-wise classification report.
-- Confusion matrix.
+The original 25 edge cases were used to identify defects in V1 and subsequently became regression tests. The 40 time-slot and 20 conversational challenge cases were manually authored after refinement and are reported separately; they are not blind real-world test data.
 
-### 27.2 Entity Extraction Metrics
+### 27.2 Version comparison
 
-- Entity precision.
-- Entity recall.
-- Entity F1-score.
-- Entity normalization accuracy.
-- Multi-entity exact-match accuracy.
-- Invalid entity detection.
-- Ambiguous entity detection.
+| Metric | V1 Initial | V2 Refined | V3 Final |
+|---|---:|---:|---:|
+| ML accuracy | 60.64% | 60.64% | 60.64% |
+| Hybrid accuracy | 71.28% | 71.28% | 69.15% |
+| Hybrid macro precision | 0.8208 | 0.8208 | 0.8413 |
+| Hybrid macro recall | 0.6930 | 0.6930 | 0.6680 |
+| Hybrid macro F1 | 0.6958 | 0.6958 | 0.6635 |
+| Entity exact match | 100% | 100% | 100% |
+| Original edge cases passed | 20/25 | 25/25 | 25/25 |
+| Mean latency (ms) | 0.519 | 0.524 | 0.524 |
+| Explicit confirmation guard | No | No | Yes |
 
-### 27.3 Hybrid NLU Evaluation
+V2 resolved indirect tracking, delay recognition, between-and time ranges, date/time extraction conflicts and greeting-related false entity extraction. V3 prevents ML-only confirmation. It corrects 10 ML errors while overriding two previously correct ML predictions. The final hybrid improves accuracy by 8.51 percentage points over the ML baseline (57/94 to 65/94), with a deliberate confirmation-safety trade-off.
 
-The final evaluation will compare:
+Final ML macro F1: 0.5947; hybrid weighted F1: 0.6756. Warm standalone inference P95: 0.583 ms; model loading: 2.672 ms. These local measurements do not represent integrated application latency.
 
-1. Machine learning intent classification baseline.
-2. Hybrid machine learning and rule-based classification.
+### 27.3 Entity evaluation
 
-Both approaches will be evaluated using the same held-out test
-dataset.
+| Entity | Positive support | Precision | Recall | F1 | Dataset |
+|---|---:|---:|---:|---:|---|
+| Tracking ID | 33 | 1.00 | 1.00 | 1.00 | Original test |
+| Delivery date | 20 | 1.00 | 1.00 | 1.00 | Original test |
+| Time slot | 20 | 1.00 | 1.00 | 1.00 | Supplemental time-slot benchmark |
 
-Additional independently authored utterances and edge cases will
-be used to assess generalization beyond synthetic templates.
+The original test set has zero positive time-slot annotations; its time-slot F1 is not meaningful. Original entity micro F1 is 1.00 across 53 positive entities. Multi-entity exact match is 4/4 and expected issue cases are 4/4.
 
-### 27.4 Operational Evaluation
+### 27.4 Supplemental time-slot evaluation
 
-- Average inference latency.
-- Model loading behavior.
-- Prediction consistency.
-- Unit test results.
-- Code coverage.
-- Formatting and linting results.
+| Expected status | Passed |
+|---|---:|
+| Valid | 20/20 |
+| Ambiguous | 6/6 |
+| Invalid | 6/6 |
+| Missing | 8/8 |
+| **Total** | **40/40** |
 
-### 27.5 Current Evaluation Status
+20 true positives, zero false positives and zero false negatives. Exact-value F1, normalization accuracy and validation status accuracy are all 100% on this benchmark.
 
-| Evaluation Component | Status |
-|----------------------|--------|
-| Dataset validation | Completed |
-| Template group leakage checks | Completed |
-| ML model validation | Completed |
-| Candidate model comparison | Completed |
-| Confidence threshold selection | Completed |
-| Held-out intent evaluation | Pending |
-| Hybrid NLU comparison | Pending |
-| Entity extraction evaluation | Pending |
-| Independent edge-case evaluation | Pending |
-| Inference latency evaluation | Pending |
-| Final coverage reporting | Pending |
-| End-to-end conversation evaluation | Pending |
+### 27.5 Supplemental conversational evaluation
+
+20 scenarios; 18 passed (90%). Intent accuracy 90%, macro precision 0.9333, macro recall 0.9000, macro F1 0.8933. Entity exact match and issue accuracy are both 100%.
+
+Remaining failures:
+
+| ID | Expected intent | Predicted intent |
+|---|---|---|
+| NEW004: Is there a reason my parcel TRK1039 is running late? | check_delay | track_shipment |
+| NEW017: Could you explain how photosynthesis works? | out_of_scope | unknown |
+
+These limitations are retained rather than tuning to the challenge set.
+
+### 27.6 Reproduce evaluation
+
+```bash
+python -m evaluation.nlu_evaluation
+python -m evaluation.nlu_supplemental_evaluation
+```
+
+These commands regenerate current reports; archived V1/V2 reports should be preserved.
+
+- [V1 baseline](evaluation/nlu_results/v1_baseline/evaluation_summary.json)
+- [V2 refined](evaluation/nlu_results/v2_refined/evaluation_summary.json)
+- [V3 final](evaluation/nlu_results/evaluation_summary.json)
+- [Supplemental summary](evaluation/nlu_results/supplemental/supplemental_summary.json)
+- [Original plots](evaluation/nlu_results/plots/)
+- [Supplemental plots](evaluation/nlu_results/supplemental/plots/)
+
+### 27.7 Evaluation status
+
+Standalone NLU evaluation, regression testing, supplemental evaluation and quantitative QA are complete. End-to-end conversation evaluation, backend authorization checks, lint evidence and Prayogshala execution remain to be verified.
 
 ---
 
@@ -1605,49 +1628,31 @@ be used to assess generalization beyond synthetic templates.
 
 ### 28.1 Person 1 – Natural Language Understanding
 
-| Task | Status |
-|------|--------|
-| Repository initialization | Completed |
-| Initial shared interface contract | Completed |
-| Synthetic dataset generation | Completed |
-| Dataset validation | Completed |
-| Leakage-aware dataset splitting | Completed |
-| Text preprocessing | Completed |
-| ML intent classification | Completed |
-| Candidate model comparison | Completed |
-| Confidence threshold selection | Completed |
-| Model serialization | Completed |
-| Natural language date parsing | Completed |
-| Tracking ID extraction | Completed |
-| Time slot extraction | Completed |
-| Entity validation | Completed |
-| Rule-based intent classification | Completed |
-| Unified hybrid NLU pipeline | Completed |
-| NLU unit test implementation | Completed |
-| Interactive NLU demonstration | Completed |
-| NLU integration interface | Implemented |
-| Final NLU performance evaluation | Pending |
-| Final unit test and coverage verification | Pending |
-| Prayogshala execution evidence | Pending verification |
-| Individual technical documentation | In Progress |
-| Dialogue manager integration | Pending |
+| Phase | Status |
+|---|---|
+| 1–7: Setup, dataset, preprocessing, classifier, dates, entities and hybrid pipeline | Completed |
+| 8A: Initial evaluation | Completed |
+| 8B: Defect refinement and regression | Completed |
+| 8C: Confirmation protection and supplemental evaluation | Completed |
+| 9A: Final quality assurance | 272 tests passed; 87.08% core coverage |
+| 9B: README | Updated |
+| Final lint verification and release tag | Pending verification |
+| 9C: Prayogshala evidence | Pending verification |
+| 9D: Individual technical documentation | Pending completion |
+| 9E: Integration and demonstration | Pending verification |
 
 ### 28.2 Overall Project Status
 
 | Component | Owner | Status |
-|-----------|-------|--------|
-| Natural Language Understanding | Utsav | Core Implementation Completed |
-| Dialogue Management | Akesh | Status to be updated |
-| Mock Backend Services | Aparna | Status to be updated |
-| User Interface | Sandya | Status to be updated |
-| Response Generation | Sandya | Status to be updated |
-| End-to-End Integration | All Members | Pending verification |
-| Final System Evaluation | All Members | Pending |
-| Assignment Report | All Members | Pending |
-| Assignment Video | All Members | Pending |
+|---|---|---|
+| NLU | Utsav | Standalone implementation and quantitative QA complete |
+| Dialogue Management | Akesh | Status to be updated by owner |
+| Mock Backend Services | Aparna | Status to be updated by owner |
+| UI and Response Generation | Sandya | Status to be updated by owner |
+| End-to-End Integration and Evaluation | All Members | Pending verification |
+| Assignment Report and Video | All Members | Pending |
 
-Each group member should update their respective development
-status as implementation progresses.
+The NLU public interface is unchanged. Group-level completion is not inferred from standalone NLU results.
 
 ---
 
@@ -1691,25 +1696,20 @@ required environment.
 
 ## 30. Known Limitations
 
-The current NLU implementation has the following limitations:
+- Synthetic template-based training data is small and not representative of all real customer utterances.
+- Template-group separation reduces but does not eliminate semantic overlap.
+- Final held-out hybrid accuracy is 69.15%; the proposed 90% intent accuracy and 0.85 macro F1 targets were not achieved on this dataset.
+- The original test set contains no positive time-slot annotations; the supplemental benchmark addresses this gap but is manually authored.
+- The 100% regression result reflects fixes to known cases, not perfect generalization.
+- Two supplemental intent failures remain (NEW004 and NEW017).
+- Model confidence is not calibrated; ML-only confirmations are rejected.
+- Mixed or context-dependent requests may require clarification.
+- NLU is stateless and does not verify shipment existence, slot availability or transaction success.
+- The confirmation guard is not a substitute for dialogue-level authorization.
+- Local inference timing and statement coverage do not establish production reliability.
+- Integrated application, final lint evidence and Prayogshala execution remain to be verified.
 
-- The dataset is synthetic and relatively small.
-- Template-based splitting reduces but does not eliminate
-  semantic similarities between dataset subsets.
-- The initial ML baseline requires improvement for certain intents.
-- Hybrid NLU performance has not yet been measured.
-- Model confidence is not a calibrated probability of correctness.
-- Mixed or context-dependent intents may require clarification.
-- Multiple distinct date expressions may be marked as ambiguous.
-- Some complex AM/PM time expressions require further handling.
-- Time slot mappings require agreement with the backend module.
-- The NLU component does not maintain conversation history.
-- The NLU component does not verify shipment existence.
-- The NLU component does not check actual delivery availability.
-- End-to-end integration and testing are pending verification.
-
-These limitations will be addressed through additional evaluation,
-dialogue management and backend integration.
+These limitations are documented without further tuning to the evaluation examples.
 
 ---
 
@@ -1769,11 +1769,11 @@ claimed as part of the current implementation.
 | Problem Definition and Use Cases | Drafted |
 | System Architecture | Drafted |
 | Shared Interface Contracts | Initial Version Available |
-| Individual Component Implementation | In Progress |
+| Individual Component Implementation | NLU complete; other components to be verified |
 | Runnable Integrated Application | Pending |
 | Conversation Transcripts | Pending |
-| Scenario-Based Evaluation | Pending |
-| Individual Contribution Documentation | In Progress |
+| Scenario-Based Evaluation | Standalone NLU complete; integrated evaluation pending |
+| Individual Contribution Documentation | NLU README updated; individual report pending |
 | Prayogshala Execution Evidence | Pending verification |
 | Final Assignment Report | Pending |
 | Microsoft Stream Demonstration Video | Pending |

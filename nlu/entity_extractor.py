@@ -15,7 +15,11 @@ TRACKING_CANDIDATE_PATTERN = r"\bTRK[\s-]*[A-Z0-9]+\b"
 
 TIME_TOKEN = r"\d{1,2}(?::\d{2})?\s*(?:am|pm)?"
 
-TIME_RANGE_PATTERN = rf"\b({TIME_TOKEN})" rf"\s*(?:to|-|until)\s*" rf"({TIME_TOKEN})\b"
+TIME_RANGE_PATTERN = (
+    rf"\b(?:between\s+)?({TIME_TOKEN})"
+    rf"\s*(?:to|-|until|and)\s*"
+    rf"({TIME_TOKEN})\b"
+)
 
 
 def entity_result(raw_value, value, status):
@@ -145,6 +149,13 @@ def extract_time_slot(text):
 
     text = preprocess_for_entities(text).lower()
 
+    # A standalone greeting is not a delivery preference.
+    if re.fullmatch(
+        r"(?:good morning|good afternoon|good evening)[.!?]*",
+        text,
+    ):
+        return entity_result(None, None, "missing")
+
     candidates = []
 
     occupied = []
@@ -158,14 +169,19 @@ def extract_time_slot(text):
 
         start_token = match.group(1)
         end_token = match.group(2)
+        # Interpret "and" as a range only when introduced by "between".
+        if re.search(r"\band\b", match.group()) and not match.group().startswith(
+            "between "
+        ):
+            continue
 
         # Avoid treating date fragments as time ranges.
         start_index, end_index = match.span()
 
-        if start_index > 0 and text[start_index - 1] in "-/":
+        if start_index > 0 and text[start_index - 1] in "-/:":
             continue
 
-        if end_index < len(text) and text[end_index] in "-/":
+        if end_index < len(text) and text[end_index] in "-/:":
             continue
 
         # Bare numbers without time markers

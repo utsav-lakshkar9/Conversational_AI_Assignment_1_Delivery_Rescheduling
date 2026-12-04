@@ -39,8 +39,9 @@ DATE_PATTERNS = [
         r"(?:monday|tuesday|wednesday|thursday|"
         r"friday|saturday|sunday)\b"
     ),
-    r"\b\d{4}-\d{1,2}-\d{1,2}\b",
-    r"\b\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?\b",
+    r"(?<![\d:])\d{4}-\d{1,2}-\d{1,2}(?![\d:])",
+    r"(?<![\d:])\d{1,2}/\d{1,2}(?:/\d{2,4})?(?![\d:])",
+    r"(?<![\d:/-])\d{1,2}-\d{1,2}-\d{2,4}(?![\d:/-])",
     (
         rf"\b\d{{1,2}}(?:st|nd|rd|th)?\s+"
         rf"(?:of\s+)?(?:{MONTHS})"

@@ -75,16 +75,16 @@
     }
   ],
   "edge_case_records": 25,
-  "edge_cases_passed": 20,
-  "edge_case_pass_rate": 0.8,
+  "edge_cases_passed": 25,
+  "edge_case_pass_rate": 1.0,
   "latency": {
     "unit": "milliseconds",
     "samples": 94,
-    "mean": 0.5185554466655222,
-    "median": 0.5025624996051192,
-    "minimum": 0.4641249997803243,
-    "maximum": 0.9073340006580111,
-    "p95": 0.637206249484734,
-    "model_loading_ms": 2.583792000223184
+    "mean": 0.517862946833973,
+    "median": 0.5007289992136066,
+    "minimum": 0.45458299973688554,
+    "maximum": 0.9685000004537869,
+    "p95": 0.6446455004152085,
+    "model_loading_ms": 2.699124999708147
   }
 }

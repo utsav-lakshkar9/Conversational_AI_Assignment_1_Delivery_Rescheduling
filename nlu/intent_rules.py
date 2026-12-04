@@ -43,12 +43,14 @@ def detect_rule_intent(text, entity_details=None):
         if re.fullmatch(pattern, text):
             return "confirm"
 
-    # Avoid overriding negated requests.
-    if re.search(
-        r"\b(?:not|don't|never|cannot|can't)\b",
+    # Explicit greetings.
+    if re.fullmatch(
+        r"(?:hello|hi|hey|good morning|"
+        r"good afternoon|good evening|"
+        r"hi there|hello there|hey there)",
         text,
     ):
-        return None
+        return "greeting"
 
     # Explicit corrections.
     correction_patterns = [
@@ -60,11 +62,37 @@ def detect_rule_intent(text, entity_details=None):
         r"^change that to\b",
         r"^switch the slot to\b",
         r"^i changed my mind\b",
+        r"^yes,?\s+but\b.*\b(?:make|change|move|instead)\b",
     ]
 
     for pattern in correction_patterns:
         if re.search(pattern, text):
             return "correct_details"
+
+    # Recognize negated arrival as a delay query,
+    # before applying the general negation guard.
+    if (
+        re.search(r"\bwhy\b", text)
+        and re.search(
+            r"\b(?:shipment|parcel|package|delivery|trk\d+)\b",
+            text,
+        )
+        and re.search(
+            r"\b(?:not arrived|not delivered|"
+            r"not been delivered|not received|"
+            r"hasn't arrived|hasn't been delivered|"
+            r"haven't received|yet to arrive)\b",
+            text,
+        )
+    ):
+        return "check_delay"
+
+    # Avoid overriding other negated requests.
+    if re.search(
+        r"\b(?:not|don't|never|cannot|can't)\b",
+        text,
+    ):
+        return None
 
     # Explicit delay queries.
     if re.search(
@@ -111,6 +139,14 @@ def detect_rule_intent(text, entity_details=None):
     ):
         return "track_shipment"
 
+    # Indirect tracking questions.
+    if re.search(
+        r"\bwhere\b.*\b(?:parcel|package|shipment)\b"
+        r".*\b(?:is|currently|right now)\b",
+        text,
+    ):
+        return "track_shipment"
+
     if re.search(
         r"\b(?:tracking status|delivery status)\b",
         text,
@@ -141,20 +177,12 @@ def detect_rule_intent(text, entity_details=None):
         ]
 
         if len(raw_values) == 1:
+
             raw = raw_values[0]
 
             if isinstance(raw, str):
                 if text == raw.lower():
                     return "provide_details"
-
-    # Explicit greetings.
-    if re.fullmatch(
-        r"(?:hello|hi|hey|good morning|"
-        r"good afternoon|good evening|"
-        r"hi there|hello there|hey there)",
-        text,
-    ):
-        return "greeting"
 
     # No confident rule match: use the ML classifier.
     return None

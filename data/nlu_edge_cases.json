@@ -1,0 +1,254 @@
+
+[
+  {
+    "id": "EDGE001",
+    "category": "shipment_tracking",
+    "text": "Could you tell me where my package TRK1021 is right now?",
+    "expected_intent": "track_shipment",
+    "expected_entities": {
+      "tracking_id": "TRK1021"
+    },
+    "expected_issues": {}
+  },
+  {
+    "id": "EDGE002",
+    "category": "delay_explanation",
+    "text": "Why has my shipment TRK1034 still not arrived?",
+    "expected_intent": "check_delay",
+    "expected_entities": {
+      "tracking_id": "TRK1034"
+    },
+    "expected_issues": {}
+  },
+  {
+    "id": "EDGE003",
+    "category": "multiple_entities",
+    "text": "Could you reschedule TRK1042 for tomorrow between 2 PM and 4 PM?",
+    "expected_intent": "reschedule_delivery",
+    "expected_entities": {
+      "tracking_id": "TRK1042",
+      "delivery_date": "2026-12-05",
+      "time_slot": "14:00-16:00"
+    },
+    "expected_issues": {}
+  },
+  {
+    "id": "EDGE004",
+    "category": "multiple_entities",
+    "text": "Please move the delivery for TRK1017 to Monday morning",
+    "expected_intent": "reschedule_delivery",
+    "expected_entities": {
+      "tracking_id": "TRK1017",
+      "delivery_date": "2026-12-07",
+      "time_slot": "10:00-12:00"
+    },
+    "expected_issues": {}
+  },
+  {
+    "id": "EDGE005",
+    "category": "correction",
+    "text": "Actually, Saturday evening would be more convenient",
+    "expected_intent": "correct_details",
+    "expected_entities": {
+      "delivery_date": "2026-12-05",
+      "time_slot": "16:00-18:00"
+    },
+    "expected_issues": {}
+  },
+  {
+    "id": "EDGE006",
+    "category": "correction",
+    "text": "I meant TRK1048, not the previous tracking number",
+    "expected_intent": "correct_details",
+    "expected_entities": {
+      "tracking_id": "TRK1048"
+    },
+    "expected_issues": {}
+  },
+  {
+    "id": "EDGE007",
+    "category": "standalone_entity",
+    "text": "trk1038",
+    "expected_intent": "provide_details",
+    "expected_entities": {
+      "tracking_id": "TRK1038"
+    },
+    "expected_issues": {}
+  },
+  {
+    "id": "EDGE008",
+    "category": "standalone_entity",
+    "text": "Day after tomorrow",
+    "expected_intent": "provide_details",
+    "expected_entities": {
+      "delivery_date": "2026-12-06"
+    },
+    "expected_issues": {}
+  },
+  {
+    "id": "EDGE009",
+    "category": "standalone_entity",
+    "text": "14:00-16:00",
+    "expected_intent": "provide_details",
+    "expected_entities": {
+      "time_slot": "14:00-16:00"
+    },
+    "expected_issues": {}
+  },
+  {
+    "id": "EDGE010",
+    "category": "confirmation",
+    "text": "Yes, please confirm",
+    "expected_intent": "confirm",
+    "expected_entities": {},
+    "expected_issues": {}
+  },
+  {
+    "id": "EDGE011",
+    "category": "cancellation",
+    "text": "Please don't proceed",
+    "expected_intent": "cancel",
+    "expected_entities": {},
+    "expected_issues": {}
+  },
+  {
+    "id": "EDGE012",
+    "category": "mixed_intent",
+    "text": "Yes, but make it Monday instead",
+    "expected_intent": "correct_details",
+    "expected_entities": {
+      "delivery_date": "2026-12-07"
+    },
+    "expected_issues": {}
+  },
+  {
+    "id": "EDGE013",
+    "category": "invalid_tracking_id",
+    "text": "Track my shipment TRK123",
+    "expected_intent": "track_shipment",
+    "expected_entities": {},
+    "expected_issues": {
+      "tracking_id": "invalid"
+    }
+  },
+  {
+    "id": "EDGE014",
+    "category": "ambiguous_tracking_id",
+    "text": "Track TRK1001 or TRK1002",
+    "expected_intent": "track_shipment",
+    "expected_entities": {},
+    "expected_issues": {
+      "tracking_id": "ambiguous"
+    }
+  },
+  {
+    "id": "EDGE015",
+    "category": "ambiguous_date",
+    "text": "Reschedule my delivery to next week",
+    "expected_intent": "reschedule_delivery",
+    "expected_entities": {},
+    "expected_issues": {
+      "delivery_date": "ambiguous"
+    }
+  },
+  {
+    "id": "EDGE016",
+    "category": "invalid_date",
+    "text": "Deliver on 31st February",
+    "expected_intent": "reschedule_delivery",
+    "expected_entities": {},
+    "expected_issues": {
+      "delivery_date": "invalid"
+    }
+  },
+  {
+    "id": "EDGE017",
+    "category": "past_date",
+    "text": "Deliver yesterday afternoon",
+    "expected_intent": "reschedule_delivery",
+    "expected_entities": {
+      "time_slot": "14:00-16:00"
+    },
+    "expected_issues": {
+      "delivery_date": "past_date"
+    }
+  },
+  {
+    "id": "EDGE018",
+    "category": "ambiguous_time_slot",
+    "text": "Deliver tomorrow morning or evening",
+    "expected_intent": "reschedule_delivery",
+    "expected_entities": {
+      "delivery_date": "2026-12-05"
+    },
+    "expected_issues": {
+      "time_slot": "ambiguous"
+    }
+  },
+  {
+    "id": "EDGE019",
+    "category": "invalid_time_slot",
+    "text": "Deliver tomorrow from 4 PM to 2 PM",
+    "expected_intent": "reschedule_delivery",
+    "expected_entities": {
+      "delivery_date": "2026-12-05"
+    },
+    "expected_issues": {
+      "time_slot": "invalid"
+    }
+  },
+  {
+    "id": "EDGE020",
+    "category": "ambiguous_date",
+    "text": "Reschedule to Monday or Tuesday",
+    "expected_intent": "reschedule_delivery",
+    "expected_entities": {},
+    "expected_issues": {
+      "delivery_date": "ambiguous"
+    }
+  },
+  {
+    "id": "EDGE021",
+    "category": "out_of_scope",
+    "text": "Can you recommend a good restaurant for dinner?",
+    "expected_intent": "out_of_scope",
+    "expected_entities": {},
+    "expected_issues": {}
+  },
+  {
+    "id": "EDGE022",
+    "category": "out_of_scope",
+    "text": "What is the capital of Australia?",
+    "expected_intent": "out_of_scope",
+    "expected_entities": {},
+    "expected_issues": {}
+  },
+  {
+    "id": "EDGE023",
+    "category": "empty_input",
+    "text": "",
+    "expected_intent": "unknown",
+    "expected_entities": {},
+    "expected_issues": {}
+  },
+  {
+    "id": "EDGE024",
+    "category": "greeting",
+    "text": "Good morning",
+    "expected_intent": "greeting",
+    "expected_entities": {},
+    "expected_issues": {}
+  },
+  {
+    "id": "EDGE025",
+    "category": "absolute_date",
+    "text": "Reschedule TRK1020 to 2026-12-25 afternoon",
+    "expected_intent": "reschedule_delivery",
+    "expected_entities": {
+      "tracking_id": "TRK1020",
+      "delivery_date": "2026-12-25",
+      "time_slot": "14:00-16:00"
+    },
+    "expected_issues": {}
+  }
+]

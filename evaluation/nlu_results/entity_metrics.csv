@@ -1,0 +1,5 @@
+entity,true_positives,false_positives,false_negatives,support,precision,recall,f1,normalization_accuracy
+tracking_id,33,0,0,33,1.0,1.0,1.0,1.0
+delivery_date,20,0,0,20,1.0,1.0,1.0,1.0
+time_slot,0,0,0,0,0.0,0.0,0.0,0.0
+micro_average,53,0,0,53,1.0,1.0,1.0,1.0

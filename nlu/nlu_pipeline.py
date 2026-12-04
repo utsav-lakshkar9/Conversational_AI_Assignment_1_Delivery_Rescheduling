@@ -36,7 +36,16 @@ class NLUPipeline:
         if rule_intent is not None:
             final_intent = rule_intent
             intent_source = "rule"
+
+        elif ml_result["intent"] == "confirm":
+
+            # Confirmation must be explicitly recognized by rules.
+            # An ML prediction alone cannot authorize a write operation.
+            final_intent = "unknown"
+            intent_source = "rule"
+
         else:
+
             final_intent = ml_result["intent"]
             intent_source = "ml"
 

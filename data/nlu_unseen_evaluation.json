@@ -1,0 +1,163 @@
+
+[
+  {
+    "id":"NEW001",
+    "category":"tracking",
+    "text":"Would you check the tracking status of TRK1045?",
+    "expected_intent":"track_shipment",
+    "expected_entities":{"tracking_id":"TRK1045"},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW002",
+    "category":"tracking",
+    "text":"I would like to know the current location of my parcel TRK1019",
+    "expected_intent":"track_shipment",
+    "expected_entities":{"tracking_id":"TRK1019"},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW003",
+    "category":"delay",
+    "text":"Why hasn't my package TRK1026 arrived?",
+    "expected_intent":"check_delay",
+    "expected_entities":{"tracking_id":"TRK1026"},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW004",
+    "category":"delay",
+    "text":"Is there a reason my parcel TRK1039 is running late?",
+    "expected_intent":"check_delay",
+    "expected_entities":{"tracking_id":"TRK1039"},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW005",
+    "category":"rescheduling",
+    "text":"Please postpone TRK1014 until next Tuesday afternoon",
+    "expected_intent":"reschedule_delivery",
+    "expected_entities":{"tracking_id":"TRK1014","delivery_date":"2026-12-08","time_slot":"14:00-16:00"},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW006",
+    "category":"rescheduling",
+    "text":"Could you move the delivery of TRK1046 to Saturday between 10 AM and 12 PM?",
+    "expected_intent":"reschedule_delivery",
+    "expected_entities":{"tracking_id":"TRK1046","delivery_date":"2026-12-05","time_slot":"10:00-12:00"},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW007",
+    "category":"correction",
+    "text":"Actually Tuesday evening would suit me better",
+    "expected_intent":"correct_details",
+    "expected_entities":{"delivery_date":"2026-12-08","time_slot":"16:00-18:00"},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW008",
+    "category":"correction",
+    "text":"Sorry, the correct tracking number is TRK1032",
+    "expected_intent":"correct_details",
+    "expected_entities":{"tracking_id":"TRK1032"},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW009",
+    "category":"provide_details",
+    "text":"My shipment number is TRK1047",
+    "expected_intent":"provide_details",
+    "expected_entities":{"tracking_id":"TRK1047"},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW010",
+    "category":"provide_details",
+    "text":"Between 4 PM and 6 PM",
+    "expected_intent":"provide_details",
+    "expected_entities":{"time_slot":"16:00-18:00"},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW011",
+    "category":"confirmation",
+    "text":"I approve",
+    "expected_intent":"confirm",
+    "expected_entities":{},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW012",
+    "category":"confirmation",
+    "text":"Please finalize it",
+    "expected_intent":"confirm",
+    "expected_entities":{},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW013",
+    "category":"cancellation",
+    "text":"Leave it as it is",
+    "expected_intent":"cancel",
+    "expected_entities":{},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW014",
+    "category":"cancellation",
+    "text":"Please cancel the changes",
+    "expected_intent":"cancel",
+    "expected_entities":{},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW015",
+    "category":"greeting",
+    "text":"Good evening!",
+    "expected_intent":"greeting",
+    "expected_entities":{},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW016",
+    "category":"greeting",
+    "text":"Hey there",
+    "expected_intent":"greeting",
+    "expected_entities":{},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW017",
+    "category":"out_of_scope",
+    "text":"Could you explain how photosynthesis works?",
+    "expected_intent":"out_of_scope",
+    "expected_entities":{},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW018",
+    "category":"out_of_scope",
+    "text":"Write a poem about the ocean",
+    "expected_intent":"out_of_scope",
+    "expected_entities":{},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW019",
+    "category":"uncertain_confirmation",
+    "text":"I might approve it after discussing with my family",
+    "expected_intent":"unknown",
+    "expected_entities":{},
+    "expected_issues":{}
+  },
+  {
+    "id":"NEW020",
+    "category":"unknown",
+    "text":"Hmm, I am not really sure what to do",
+    "expected_intent":"unknown",
+    "expected_entities":{},
+    "expected_issues":{}
+  }
+]

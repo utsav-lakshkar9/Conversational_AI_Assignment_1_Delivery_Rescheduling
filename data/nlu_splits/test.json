@@ -1,0 +1,769 @@
+[
+  {
+    "id": "NLU0288",
+    "text": "I agree thanks",
+    "intent": "confirm",
+    "entities": {},
+    "template_group": "confirm_06"
+  },
+  {
+    "id": "NLU0480",
+    "text": "Welcome thanks",
+    "intent": "greeting",
+    "entities": {},
+    "template_group": "greeting_16"
+  },
+  {
+    "id": "NLU0252",
+    "text": "Proceed thanks",
+    "intent": "confirm",
+    "entities": {},
+    "template_group": "confirm_03"
+  },
+  {
+    "id": "NLU0277",
+    "text": "Go ahead please",
+    "intent": "confirm",
+    "entities": {},
+    "template_group": "confirm_02"
+  },
+  {
+    "id": "NLU0463",
+    "text": "Hi friend thanks",
+    "intent": "greeting",
+    "entities": {},
+    "template_group": "greeting_22"
+  },
+  {
+    "id": "NLU0312",
+    "text": "Cancel thanks",
+    "intent": "cancel",
+    "entities": {},
+    "template_group": "cancel_00"
+  },
+  {
+    "id": "NLU0089",
+    "text": "Is there a delivery issue with TRK1040?",
+    "intent": "check_delay",
+    "entities": {
+      "tracking_id": "TRK1040"
+    },
+    "template_group": "check_delay_04"
+  },
+  {
+    "id": "NLU0240",
+    "text": "Actually make it next week",
+    "intent": "correct_details",
+    "entities": {
+      "delivery_date": "next week"
+    },
+    "template_group": "correct_details_00"
+  },
+  {
+    "id": "NLU0485",
+    "text": "Hi friend please",
+    "intent": "greeting",
+    "entities": {},
+    "template_group": "greeting_22"
+  },
+  {
+    "id": "NLU0396",
+    "text": "Tell me a joke please",
+    "intent": "out_of_scope",
+    "entities": {},
+    "template_group": "out_of_scope_01"
+  },
+  {
+    "id": "NLU0310",
+    "text": "Don't change anything",
+    "intent": "cancel",
+    "entities": {},
+    "template_group": "cancel_21"
+  },
+  {
+    "id": "NLU0492",
+    "text": "How are you?",
+    "intent": "greeting",
+    "entities": {},
+    "template_group": "greeting_10"
+  },
+  {
+    "id": "NLU0139",
+    "text": "Move my delivery to tomorrow",
+    "intent": "reschedule_delivery",
+    "entities": {
+      "delivery_date": "tomorrow"
+    },
+    "template_group": "reschedule_delivery_02"
+  },
+  {
+    "id": "NLU0027",
+    "text": "Check delivery status for TRK1010",
+    "intent": "track_shipment",
+    "entities": {
+      "tracking_id": "TRK1010"
+    },
+    "template_group": "track_shipment_07"
+  },
+  {
+    "id": "NLU0392",
+    "text": "Translate this into French",
+    "intent": "out_of_scope",
+    "entities": {},
+    "template_group": "out_of_scope_07"
+  },
+  {
+    "id": "NLU0030",
+    "text": "Show me the current location of TRK1026",
+    "intent": "track_shipment",
+    "entities": {
+      "tracking_id": "TRK1026"
+    },
+    "template_group": "track_shipment_09"
+  },
+  {
+    "id": "NLU0091",
+    "text": "Is there a delivery issue with TRK1008?",
+    "intent": "check_delay",
+    "entities": {
+      "tracking_id": "TRK1008"
+    },
+    "template_group": "check_delay_04"
+  },
+  {
+    "id": "NLU0467",
+    "text": "Hi friend",
+    "intent": "greeting",
+    "entities": {},
+    "template_group": "greeting_22"
+  },
+  {
+    "id": "NLU0234",
+    "text": "Actually make it Friday",
+    "intent": "correct_details",
+    "entities": {
+      "delivery_date": "Friday"
+    },
+    "template_group": "correct_details_00"
+  },
+  {
+    "id": "NLU0333",
+    "text": "I don't want to reschedule",
+    "intent": "cancel",
+    "entities": {},
+    "template_group": "cancel_08"
+  },
+  {
+    "id": "NLU0184",
+    "text": "I am available day after tomorrow",
+    "intent": "provide_details",
+    "entities": {
+      "delivery_date": "day after tomorrow"
+    },
+    "template_group": "provide_details_09"
+  },
+  {
+    "id": "NLU0242",
+    "text": "Change that to Friday",
+    "intent": "correct_details",
+    "entities": {
+      "delivery_date": "Friday"
+    },
+    "template_group": "correct_details_01"
+  },
+  {
+    "id": "NLU0462",
+    "text": "Welcome",
+    "intent": "greeting",
+    "entities": {},
+    "template_group": "greeting_16"
+  },
+  {
+    "id": "NLU0177",
+    "text": "I am available next week",
+    "intent": "provide_details",
+    "entities": {
+      "delivery_date": "next week"
+    },
+    "template_group": "provide_details_09"
+  },
+  {
+    "id": "NLU0287",
+    "text": "That is correct",
+    "intent": "confirm",
+    "entities": {},
+    "template_group": "confirm_10"
+  },
+  {
+    "id": "NLU0015",
+    "text": "Show me the current location of TRK1024",
+    "intent": "track_shipment",
+    "entities": {
+      "tracking_id": "TRK1024"
+    },
+    "template_group": "track_shipment_09"
+  },
+  {
+    "id": "NLU0314",
+    "text": "Cancel please",
+    "intent": "cancel",
+    "entities": {},
+    "template_group": "cancel_00"
+  },
+  {
+    "id": "NLU0013",
+    "text": "Check delivery status for TRK1035",
+    "intent": "track_shipment",
+    "entities": {
+      "tracking_id": "TRK1035"
+    },
+    "template_group": "track_shipment_07"
+  },
+  {
+    "id": "NLU0109",
+    "text": "Deliver TRK1025 on tomorrow",
+    "intent": "reschedule_delivery",
+    "entities": {
+      "tracking_id": "TRK1025",
+      "delivery_date": "tomorrow"
+    },
+    "template_group": "reschedule_delivery_01"
+  },
+  {
+    "id": "NLU0481",
+    "text": "How are you? please",
+    "intent": "greeting",
+    "entities": {},
+    "template_group": "greeting_10"
+  },
+  {
+    "id": "NLU0047",
+    "text": "Check delivery status for TRK1005",
+    "intent": "track_shipment",
+    "entities": {
+      "tracking_id": "TRK1005"
+    },
+    "template_group": "track_shipment_07"
+  },
+  {
+    "id": "NLU0430",
+    "text": "Perhaps please",
+    "intent": "unknown",
+    "entities": {},
+    "template_group": "unknown_09"
+  },
+  {
+    "id": "NLU0084",
+    "text": "Is there a delivery issue with TRK1026?",
+    "intent": "check_delay",
+    "entities": {
+      "tracking_id": "TRK1026"
+    },
+    "template_group": "check_delay_04"
+  },
+  {
+    "id": "NLU0083",
+    "text": "Is there a delivery issue with TRK1014?",
+    "intent": "check_delay",
+    "entities": {
+      "tracking_id": "TRK1014"
+    },
+    "template_group": "check_delay_04"
+  },
+  {
+    "id": "NLU0097",
+    "text": "Is there a delivery issue with TRK1011?",
+    "intent": "check_delay",
+    "entities": {
+      "tracking_id": "TRK1011"
+    },
+    "template_group": "check_delay_04"
+  },
+  {
+    "id": "NLU0318",
+    "text": "Don't change anything please",
+    "intent": "cancel",
+    "entities": {},
+    "template_group": "cancel_21"
+  },
+  {
+    "id": "NLU0212",
+    "text": "Change that to Saturday",
+    "intent": "correct_details",
+    "entities": {
+      "delivery_date": "Saturday"
+    },
+    "template_group": "correct_details_01"
+  },
+  {
+    "id": "NLU0279",
+    "text": "Go ahead thanks",
+    "intent": "confirm",
+    "entities": {},
+    "template_group": "confirm_02"
+  },
+  {
+    "id": "NLU0270",
+    "text": "Proceed please",
+    "intent": "confirm",
+    "entities": {},
+    "template_group": "confirm_03"
+  },
+  {
+    "id": "NLU0357",
+    "text": "Translate this into French please",
+    "intent": "out_of_scope",
+    "entities": {},
+    "template_group": "out_of_scope_07"
+  },
+  {
+    "id": "NLU0358",
+    "text": "Tell me a joke",
+    "intent": "out_of_scope",
+    "entities": {},
+    "template_group": "out_of_scope_01"
+  },
+  {
+    "id": "NLU0449",
+    "text": "Whatever thanks",
+    "intent": "unknown",
+    "entities": {},
+    "template_group": "unknown_05"
+  },
+  {
+    "id": "NLU0304",
+    "text": "Do not proceed please",
+    "intent": "cancel",
+    "entities": {},
+    "template_group": "cancel_03"
+  },
+  {
+    "id": "NLU0192",
+    "text": "I am available next Thursday",
+    "intent": "provide_details",
+    "entities": {
+      "delivery_date": "next Thursday"
+    },
+    "template_group": "provide_details_09"
+  },
+  {
+    "id": "NLU0418",
+    "text": "Possibly please",
+    "intent": "unknown",
+    "entities": {},
+    "template_group": "unknown_13"
+  },
+  {
+    "id": "NLU0128",
+    "text": "Move my delivery to next week",
+    "intent": "reschedule_delivery",
+    "entities": {
+      "delivery_date": "next week"
+    },
+    "template_group": "reschedule_delivery_02"
+  },
+  {
+    "id": "NLU0153",
+    "text": "The tracking number you need is TRK1025",
+    "intent": "provide_details",
+    "entities": {
+      "tracking_id": "TRK1025"
+    },
+    "template_group": "provide_details_06"
+  },
+  {
+    "id": "NLU0416",
+    "text": "Perhaps thanks",
+    "intent": "unknown",
+    "entities": {},
+    "template_group": "unknown_09"
+  },
+  {
+    "id": "NLU0232",
+    "text": "Change that to next Wednesday",
+    "intent": "correct_details",
+    "entities": {
+      "delivery_date": "next Wednesday"
+    },
+    "template_group": "correct_details_01"
+  },
+  {
+    "id": "NLU0375",
+    "text": "Calculate my taxes",
+    "intent": "out_of_scope",
+    "entities": {},
+    "template_group": "out_of_scope_22"
+  },
+  {
+    "id": "NLU0435",
+    "text": "Possibly",
+    "intent": "unknown",
+    "entities": {},
+    "template_group": "unknown_13"
+  },
+  {
+    "id": "NLU0104",
+    "text": "Deliver TRK1023 on Sunday",
+    "intent": "reschedule_delivery",
+    "entities": {
+      "tracking_id": "TRK1023",
+      "delivery_date": "Sunday"
+    },
+    "template_group": "reschedule_delivery_01"
+  },
+  {
+    "id": "NLU0107",
+    "text": "Move my delivery to next Wednesday",
+    "intent": "reschedule_delivery",
+    "entities": {
+      "delivery_date": "next Wednesday"
+    },
+    "template_group": "reschedule_delivery_02"
+  },
+  {
+    "id": "NLU0434",
+    "text": "Not sure please",
+    "intent": "unknown",
+    "entities": {},
+    "template_group": "unknown_03"
+  },
+  {
+    "id": "NLU0133",
+    "text": "Deliver TRK1019 on Sunday",
+    "intent": "reschedule_delivery",
+    "entities": {
+      "tracking_id": "TRK1019",
+      "delivery_date": "Sunday"
+    },
+    "template_group": "reschedule_delivery_01"
+  },
+  {
+    "id": "NLU0360",
+    "text": "Book a hotel",
+    "intent": "out_of_scope",
+    "entities": {},
+    "template_group": "out_of_scope_10"
+  },
+  {
+    "id": "NLU0077",
+    "text": "Can you explain why TRK1048 is late?",
+    "intent": "check_delay",
+    "entities": {
+      "tracking_id": "TRK1048"
+    },
+    "template_group": "check_delay_09"
+  },
+  {
+    "id": "NLU0044",
+    "text": "Check delivery status for TRK1002",
+    "intent": "track_shipment",
+    "entities": {
+      "tracking_id": "TRK1002"
+    },
+    "template_group": "track_shipment_07"
+  },
+  {
+    "id": "NLU0225",
+    "text": "Actually make it next Wednesday",
+    "intent": "correct_details",
+    "entities": {
+      "delivery_date": "next Wednesday"
+    },
+    "template_group": "correct_details_00"
+  },
+  {
+    "id": "NLU0151",
+    "text": "The tracking number you need is TRK1027",
+    "intent": "provide_details",
+    "entities": {
+      "tracking_id": "TRK1027"
+    },
+    "template_group": "provide_details_06"
+  },
+  {
+    "id": "NLU0386",
+    "text": "Tell me a joke thanks",
+    "intent": "out_of_scope",
+    "entities": {},
+    "template_group": "out_of_scope_01"
+  },
+  {
+    "id": "NLU0094",
+    "text": "Is there a delivery issue with TRK1033?",
+    "intent": "check_delay",
+    "entities": {
+      "tracking_id": "TRK1033"
+    },
+    "template_group": "check_delay_04"
+  },
+  {
+    "id": "NLU0436",
+    "text": "Possibly thanks",
+    "intent": "unknown",
+    "entities": {},
+    "template_group": "unknown_13"
+  },
+  {
+    "id": "NLU0164",
+    "text": "The tracking number you need is TRK1021",
+    "intent": "provide_details",
+    "entities": {
+      "tracking_id": "TRK1021"
+    },
+    "template_group": "provide_details_06"
+  },
+  {
+    "id": "NLU0402",
+    "text": "Perhaps",
+    "intent": "unknown",
+    "entities": {},
+    "template_group": "unknown_09"
+  },
+  {
+    "id": "NLU0146",
+    "text": "Move my delivery to next Thursday",
+    "intent": "reschedule_delivery",
+    "entities": {
+      "delivery_date": "next Thursday"
+    },
+    "template_group": "reschedule_delivery_02"
+  },
+  {
+    "id": "NLU0166",
+    "text": "The tracking number you need is TRK1017",
+    "intent": "provide_details",
+    "entities": {
+      "tracking_id": "TRK1017"
+    },
+    "template_group": "provide_details_06"
+  },
+  {
+    "id": "NLU0495",
+    "text": "How are you? thanks",
+    "intent": "greeting",
+    "entities": {},
+    "template_group": "greeting_10"
+  },
+  {
+    "id": "NLU0150",
+    "text": "Move my delivery to Saturday",
+    "intent": "reschedule_delivery",
+    "entities": {
+      "delivery_date": "Saturday"
+    },
+    "template_group": "reschedule_delivery_02"
+  },
+  {
+    "id": "NLU0034",
+    "text": "Check delivery status for TRK1034",
+    "intent": "track_shipment",
+    "entities": {
+      "tracking_id": "TRK1034"
+    },
+    "template_group": "track_shipment_07"
+  },
+  {
+    "id": "NLU0082",
+    "text": "Can you explain why TRK1006 is late?",
+    "intent": "check_delay",
+    "entities": {
+      "tracking_id": "TRK1006"
+    },
+    "template_group": "check_delay_09"
+  },
+  {
+    "id": "NLU0408",
+    "text": "Not sure",
+    "intent": "unknown",
+    "entities": {},
+    "template_group": "unknown_03"
+  },
+  {
+    "id": "NLU0060",
+    "text": "Can you explain why TRK1037 is late?",
+    "intent": "check_delay",
+    "entities": {
+      "tracking_id": "TRK1037"
+    },
+    "template_group": "check_delay_09"
+  },
+  {
+    "id": "NLU0444",
+    "text": "Whatever",
+    "intent": "unknown",
+    "entities": {},
+    "template_group": "unknown_05"
+  },
+  {
+    "id": "NLU0113",
+    "text": "Deliver TRK1050 on next Tuesday",
+    "intent": "reschedule_delivery",
+    "entities": {
+      "tracking_id": "TRK1050",
+      "delivery_date": "next Tuesday"
+    },
+    "template_group": "reschedule_delivery_01"
+  },
+  {
+    "id": "NLU0321",
+    "text": "Don't change anything thanks",
+    "intent": "cancel",
+    "entities": {},
+    "template_group": "cancel_21"
+  },
+  {
+    "id": "NLU0173",
+    "text": "I am available Friday",
+    "intent": "provide_details",
+    "entities": {
+      "delivery_date": "Friday"
+    },
+    "template_group": "provide_details_09"
+  },
+  {
+    "id": "NLU0101",
+    "text": "Move my delivery to Monday",
+    "intent": "reschedule_delivery",
+    "entities": {
+      "delivery_date": "Monday"
+    },
+    "template_group": "reschedule_delivery_02"
+  },
+  {
+    "id": "NLU0295",
+    "text": "Proceed",
+    "intent": "confirm",
+    "entities": {},
+    "template_group": "confirm_03"
+  },
+  {
+    "id": "NLU0205",
+    "text": "Actually make it Monday",
+    "intent": "correct_details",
+    "entities": {
+      "delivery_date": "Monday"
+    },
+    "template_group": "correct_details_00"
+  },
+  {
+    "id": "NLU0189",
+    "text": "The tracking number you need is TRK1032",
+    "intent": "provide_details",
+    "entities": {
+      "tracking_id": "TRK1032"
+    },
+    "template_group": "provide_details_06"
+  },
+  {
+    "id": "NLU0068",
+    "text": "Is there a delivery issue with TRK1030?",
+    "intent": "check_delay",
+    "entities": {
+      "tracking_id": "TRK1030"
+    },
+    "template_group": "check_delay_04"
+  },
+  {
+    "id": "NLU0311",
+    "text": "I don't want to reschedule please",
+    "intent": "cancel",
+    "entities": {},
+    "template_group": "cancel_08"
+  },
+  {
+    "id": "NLU0046",
+    "text": "Show me the current location of TRK1006",
+    "intent": "track_shipment",
+    "entities": {
+      "tracking_id": "TRK1006"
+    },
+    "template_group": "track_shipment_09"
+  },
+  {
+    "id": "NLU0093",
+    "text": "Can you explain why TRK1014 is late?",
+    "intent": "check_delay",
+    "entities": {
+      "tracking_id": "TRK1014"
+    },
+    "template_group": "check_delay_09"
+  },
+  {
+    "id": "NLU0221",
+    "text": "Actually make it next Tuesday",
+    "intent": "correct_details",
+    "entities": {
+      "delivery_date": "next Tuesday"
+    },
+    "template_group": "correct_details_00"
+  },
+  {
+    "id": "NLU0159",
+    "text": "The tracking number you need is TRK1047",
+    "intent": "provide_details",
+    "entities": {
+      "tracking_id": "TRK1047"
+    },
+    "template_group": "provide_details_06"
+  },
+  {
+    "id": "NLU0106",
+    "text": "Move my delivery to day after tomorrow",
+    "intent": "reschedule_delivery",
+    "entities": {
+      "delivery_date": "day after tomorrow"
+    },
+    "template_group": "reschedule_delivery_02"
+  },
+  {
+    "id": "NLU0376",
+    "text": "Calculate my taxes please",
+    "intent": "out_of_scope",
+    "entities": {},
+    "template_group": "out_of_scope_22"
+  },
+  {
+    "id": "NLU0297",
+    "text": "That is correct please",
+    "intent": "confirm",
+    "entities": {},
+    "template_group": "confirm_10"
+  },
+  {
+    "id": "NLU0119",
+    "text": "Deliver TRK1025 on next week",
+    "intent": "reschedule_delivery",
+    "entities": {
+      "tracking_id": "TRK1025",
+      "delivery_date": "next week"
+    },
+    "template_group": "reschedule_delivery_01"
+  },
+  {
+    "id": "NLU0022",
+    "text": "Check delivery status for TRK1025",
+    "intent": "track_shipment",
+    "entities": {
+      "tracking_id": "TRK1025"
+    },
+    "template_group": "track_shipment_07"
+  },
+  {
+    "id": "NLU0191",
+    "text": "The tracking number you need is TRK1045",
+    "intent": "provide_details",
+    "entities": {
+      "tracking_id": "TRK1045"
+    },
+    "template_group": "provide_details_06"
+  },
+  {
+    "id": "NLU0161",
+    "text": "The tracking number you need is TRK1038",
+    "intent": "provide_details",
+    "entities": {
+      "tracking_id": "TRK1038"
+    },
+    "template_group": "provide_details_06"
+  }
+]

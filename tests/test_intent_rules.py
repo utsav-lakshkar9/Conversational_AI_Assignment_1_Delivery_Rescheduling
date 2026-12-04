@@ -37,13 +37,17 @@ def test_explicit_intent_rules(text, expected):
     [
         "Tell me a joke",
         "Something interesting",
-        "Yes, but make it Monday",
         "Don't reschedule my delivery",
     ],
 )
 def test_no_unsafe_rule_override(text):
 
     assert detect_rule_intent(text) is None
+
+
+def test_mixed_confirmation_and_correction():
+
+    assert detect_rule_intent("Yes, but make it Monday") == "correct_details"
 
 
 def test_standalone_date():

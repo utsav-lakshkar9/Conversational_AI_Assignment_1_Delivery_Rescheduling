@@ -1,0 +1,33 @@
+{
+  "timeslot_dataset_sha256": "39ae1a1e913590c1ab90ef38e06d1cfa29b8970f87caea355f994917b360f4c4",
+  "unseen_dataset_sha256": "0c022176c11d48de7d8468c6c530731b71b25402a9ff55ab7dae4db8647f3d5c",
+  "timeslot_evaluation": {
+    "records": 40,
+    "true_positives": 20,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "support": 20,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "normalization_accuracy": 1.0,
+    "status_accuracy": 1.0,
+    "exact_value_accuracy": 1.0,
+    "passed": 40,
+    "pass_rate": 1.0
+  },
+  "conversational_evaluation": {
+    "records": 20,
+    "intent_metrics": {
+      "accuracy": 0.9,
+      "macro_precision": 0.9333333333333332,
+      "macro_recall": 0.9,
+      "macro_f1": 0.8933333333333333,
+      "weighted_f1": 0.8933333333333333
+    },
+    "entity_exact_match_accuracy": 1.0,
+    "issue_accuracy": 1.0,
+    "passed": 18,
+    "pass_rate": 0.9
+  }
+}

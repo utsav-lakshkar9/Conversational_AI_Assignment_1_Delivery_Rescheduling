@@ -317,6 +317,8 @@ Conversational_AI_Assignment_1_Delivery_Rescheduling/
 │   └── demo_nlu.py
 │
 ├── docs/
+│   ├── person_1_utsav.md
+│   ├── work_distribution.md
 │   ├── contracts/
 │   │   └── interface_contract.md
 │   └── screenshots/
@@ -1560,12 +1562,12 @@ The original 25 edge cases were used to identify defects in V1 and subsequently 
 | Hybrid macro F1 | 0.6958 | 0.6958 | 0.6635 |
 | Entity exact match | 100% | 100% | 100% |
 | Original edge cases passed | 20/25 | 25/25 | 25/25 |
-| Mean latency (ms) | 0.519 | 0.524 | 0.524 |
+| Mean latency (ms) | 0.519 | 0.524 | 0.521 |
 | Explicit confirmation guard | No | No | Yes |
 
 V2 resolved indirect tracking, delay recognition, between-and time ranges, date/time extraction conflicts and greeting-related false entity extraction. V3 prevents ML-only confirmation. It corrects 10 ML errors while overriding two previously correct ML predictions. The final hybrid improves accuracy by 8.51 percentage points over the ML baseline (57/94 to 65/94), with a deliberate confirmation-safety trade-off.
 
-Final ML macro F1: 0.5947; hybrid weighted F1: 0.6756. Warm standalone inference P95: 0.583 ms; model loading: 2.672 ms. These local measurements do not represent integrated application latency.
+Final ML macro F1: 0.5947; hybrid weighted F1: 0.6756. Warm standalone inference P95: 0.612 ms; model loading: 2.149 ms. These local measurements do not represent integrated application latency.
 
 ### 27.3 Entity evaluation
 
@@ -1636,9 +1638,10 @@ Standalone NLU evaluation, regression testing, supplemental evaluation and quant
 | 8C: Confirmation protection and supplemental evaluation | Completed |
 | 9A: Final quality assurance | 272 tests passed; 87.08% core coverage |
 | 9B: README | Updated |
+| 9B.1: Repository cleanup and documentation | Completed |
 | Final lint verification and release tag | Pending verification |
 | 9C: Prayogshala evidence | Pending verification |
-| 9D: Individual technical documentation | Pending completion |
+| 9D: Individual technical documentation | Draft available; execution evidence pending |
 | 9E: Integration and demonstration | Pending verification |
 
 ### 28.2 Overall Project Status

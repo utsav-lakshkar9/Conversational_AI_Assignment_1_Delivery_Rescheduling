@@ -1,0 +1,5 @@
+status,records,passed,pass_rate
+valid,20,20,1.0
+ambiguous,6,6,1.0
+invalid,6,6,1.0
+missing,8,8,1.0

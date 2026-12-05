@@ -1,0 +1,13 @@
+# Minimal CPU-only NLU dependencies; prefer the original model's sklearn version.
+# On Python 3.10 pip selects compatible releases. A model version mismatch
+# must be resolved before running the verification script.
+numpy
+scipy
+pandas
+scikit-learn
+joblib
+dateparser
+matplotlib
+pytest
+pytest-cov
+tzdata

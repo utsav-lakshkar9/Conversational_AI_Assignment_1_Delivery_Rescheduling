@@ -67,36 +67,77 @@ raw_value may be a string, list or null. A past date can retain its normalized v
 ### Confirmation and integration
 Rules take precedence over ML. When no rule matches and ML predicts confirm, final intent becomes unknown, intent_source is rule, confidence is null and ML diagnostics are preserved. Never authorize a write from ml_intent. The dialogue manager must independently require a pending request and explicit confirmation of its current validated details. Corrections invalidate previous confirmation; recheck availability and validate backend success before reporting completion. Do not overwrite stored valid slots with missing values; resolve invalid or ambiguous corrections before proceeding.
 
-## 2. Dialogue — Akesh (original shared example, owner to verify)
+## 2. Dialogue — Akesh (implemented)
+
+```python
+from dialogue.dialogue_manager import DialogueManager
+from mocks.mock_backend import MockBackend   # replace with the real backend
+
+manager = DialogueManager(MockBackend("2026-12-08"), reference_date="2026-12-08")
+result = manager.handle("Reschedule TRK1002 to Saturday morning")
+```
+
+`handle(text: str) -> {"action": str, "payload": dict}`. One `DialogueManager` per conversation; state is in `manager.state`. Example:
+
 ```json
 {
   "action": "request_confirmation",
   "payload": {
-    "tracking_id": "TRK1001",
-    "delivery_date": "2026-12-04",
-    "time_slot": "14:00-16:00"
+    "tracking_id": "TRK1002",
+    "delivery_date": "2026-12-12",
+    "time_slot": "10:00-12:00",
+    "current_date": "2026-12-10",
+    "current_time_slot": "14:00-16:00"
   }
 }
 ```
 
-## 3. Backend — Aparna (original shared example, owner to verify)
+The full action list with payload keys, and the backend methods the dialogue manager calls (`get_shipment`, `get_bookable_dates`, `get_available_slots`, `check_slot`, `reschedule`), are in [dialogue_manager.md](../dialogue_manager.md). Backend and response owners should confirm against that document.
+
+## 3. Backend (implemented: `backend/delivery_service.py`)
+
+```python
+from backend.delivery_service import DeliveryService
+
+service = DeliveryService()            # loads data/mock_backend/*.json
+service.reschedule("TRK1002", "2026-12-12", "10:00-12:00")
+```
+
+Every method returns the same shape:
+
 ```json
 {
   "success": true,
   "data": {
-    "tracking_id": "TRK1001",
+    "tracking_id": "TRK1002",
     "confirmation_id": "RSC10001",
-    "status": "rescheduled"
+    "status": "rescheduled",
+    "delivery_date": "2026-12-12",
+    "time_slot": "10:00-12:00",
+    "previous_date": "2026-12-10",
+    "previous_time_slot": "14:00-16:00"
   },
   "error_code": null,
   "message": null
 }
 ```
 
-## 4. Response generation — Sandya (original shared signature, owner to verify)
+Methods: `get_shipment`, `get_bookable_dates`, `get_available_slots`, `check_slot`, `reschedule`. Error codes: `not_found`, `not_reschedulable`, `slot_full`, `date_out_of_range`, `unsupported_slot`, `service_unavailable`. Details and the data each method returns are in [dialogue_manager.md](../dialogue_manager.md#backend-interface-expected-for-person-3). `mocks/mock_backend.py` implements the same interface in memory for tests.
+
+Synthetic data (`data/mock_backend/`) is generated for reference date 2026-12-08: booking window 2026-12-09 to 2026-12-15, Friday 2026-12-11 14:00-16:00 full, Sunday 2026-12-13 no slots, TRK1003 delivered, TRK1500 simulates an outage. Writes change the in-memory copy only.
+
+## 4. Response generation (implemented: `response/generator.py`)
+
 ```python
-def generate_response(action: str, payload: dict) -> str:
-    ...
+from response import generate_response
+
+generate_response(action: str, payload: dict) -> str
 ```
 
-Sections 2–4 preserve the original shared examples; their owners must confirm actual signatures, action names, error codes and integration behavior before merging. Section 1 documents the current NLU implementation.
+One deterministic template per dialogue action (`TEMPLATES` covers every name in `dialogue.dialogue_manager.ACTIONS`; a test enforces this). Templates only state values from the payload, so replies never invent IDs, dates or outcomes, and each reply ends with the user's next step.
+
+## 5. Application (`app.py`)
+
+`build_assistant(reference_date)` returns a `DialogueManager` wired to a fresh `DeliveryService`; `chat(manager, text)` returns the reply text for one message. Start the assistant with `python app.py`.
+
+Module ownership is recorded in the report's contribution matrix.

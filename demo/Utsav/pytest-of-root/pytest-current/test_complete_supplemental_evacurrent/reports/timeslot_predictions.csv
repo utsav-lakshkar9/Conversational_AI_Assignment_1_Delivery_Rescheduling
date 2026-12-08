@@ -1,0 +1,5 @@
+id,text,expected_slot,predicted_slot,expected_status,predicted_status,value_correct,status_correct,passed
+QA001,Morning,10:00-12:00,10:00-12:00,valid,valid,True,True,True
+QA002,Morning or evening,,,ambiguous,ambiguous,True,True,True
+QA003,16:00-14:00,,,invalid,invalid,True,True,True
+QA004,Hello,,,missing,missing,True,True,True

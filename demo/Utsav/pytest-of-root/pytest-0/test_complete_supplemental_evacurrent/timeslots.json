@@ -1,0 +1,1 @@
+[{"id": "QA001", "text": "Morning", "expected_slot": "10:00-12:00", "expected_status": "valid"}, {"id": "QA002", "text": "Morning or evening", "expected_slot": null, "expected_status": "ambiguous"}, {"id": "QA003", "text": "16:00-14:00", "expected_slot": null, "expected_status": "invalid"}, {"id": "QA004", "text": "Hello", "expected_slot": null, "expected_status": "missing"}]

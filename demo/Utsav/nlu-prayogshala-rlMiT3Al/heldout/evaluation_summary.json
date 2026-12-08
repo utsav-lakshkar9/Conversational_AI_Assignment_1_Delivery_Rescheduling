@@ -1,0 +1,90 @@
+{
+  "reference_date": "2026-12-04",
+  "test_records": 94,
+  "test_dataset_sha256": "6eadf4de8f412c7d2c0a3d0a6fe98b88d939444d060408990529ad12e0622502",
+  "edge_dataset_sha256": "2a7834304ea4c9a9eec49bb84993bd41ba64f46573214762c4eb6252512beeb3",
+  "ml_baseline": {
+    "accuracy": 0.6063829787234043,
+    "macro_precision": 0.7855590062111801,
+    "macro_recall": 0.5763636363636364,
+    "macro_f1": 0.5947064529673225,
+    "weighted_f1": 0.605098155005648
+  },
+  "hybrid_nlu": {
+    "accuracy": 0.6914893617021277,
+    "macro_precision": 0.8412820512820514,
+    "macro_recall": 0.6680303030303031,
+    "macro_f1": 0.6634515967124662,
+    "weighted_f1": 0.6755554754629685
+  },
+  "accuracy_change_percentage_points": 8.510638297872342,
+  "macro_f1_change": 0.06874514374514373,
+  "rule_predictions": 43,
+  "ml_errors_corrected_by_rules": 10,
+  "ml_correct_predictions_harmed": 2,
+  "entity_exact_match_accuracy": 1.0,
+  "multi_entity_records": 4,
+  "multi_entity_exact_match_accuracy": 1.0,
+  "entity_issue_accuracy": 1.0,
+  "records_with_expected_issues": 4,
+  "issue_case_accuracy": 1.0,
+  "entity_metrics": [
+    {
+      "entity": "tracking_id",
+      "true_positives": 33,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "support": 33,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "normalization_accuracy": 1.0
+    },
+    {
+      "entity": "delivery_date",
+      "true_positives": 20,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "support": 20,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "normalization_accuracy": 1.0
+    },
+    {
+      "entity": "time_slot",
+      "true_positives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "support": 0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "normalization_accuracy": 0.0
+    },
+    {
+      "entity": "micro_average",
+      "true_positives": 53,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "support": 53,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "normalization_accuracy": 1.0
+    }
+  ],
+  "edge_case_records": 25,
+  "edge_cases_passed": 25,
+  "edge_case_pass_rate": 1.0,
+  "latency": {
+    "unit": "milliseconds",
+    "samples": 94,
+    "mean": 1.5964951741439786,
+    "median": 1.5839040279388428,
+    "minimum": 1.4544939622282982,
+    "maximum": 2.2598050418309867,
+    "p95": 1.7365866049658507,
+    "model_loading_ms": 5.243066989351064
+  }
+}

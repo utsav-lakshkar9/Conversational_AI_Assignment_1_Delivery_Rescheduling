@@ -1,0 +1,41 @@
+id,text,expected_slot,predicted_slot,expected_status,predicted_status,value_correct,status_correct,passed
+TS001,Schedule the parcel for the morning,10:00-12:00,10:00-12:00,valid,valid,True,True,True
+TS002,I would prefer an afternoon delivery,14:00-16:00,14:00-16:00,valid,valid,True,True,True
+TS003,The evening works better for me,16:00-18:00,16:00-18:00,valid,valid,True,True,True
+TS004,Deliver between 10 am and 12 pm please,10:00-12:00,10:00-12:00,valid,valid,True,True,True
+TS005,I am available between 2 pm and 4 pm,14:00-16:00,14:00-16:00,valid,valid,True,True,True
+TS006,Can you come between 4 pm and 6 pm?,16:00-18:00,16:00-18:00,valid,valid,True,True,True
+TS007,Please use 10:00-12:00,10:00-12:00,10:00-12:00,valid,valid,True,True,True
+TS008,My preferred window is 14:00-16:00,14:00-16:00,14:00-16:00,valid,valid,True,True,True
+TS009,I can receive it during 16:00-18:00,16:00-18:00,16:00-18:00,valid,valid,True,True,True
+TS010,From 10 AM to 12 PM would be ideal,10:00-12:00,10:00-12:00,valid,valid,True,True,True
+TS011,Anytime from 2 PM to 4 PM,14:00-16:00,14:00-16:00,valid,valid,True,True,True
+TS012,I am home from 4 PM until 6 PM,16:00-18:00,16:00-18:00,valid,valid,True,True,True
+TS013,2 to 4 PM,14:00-16:00,14:00-16:00,valid,valid,True,True,True
+TS014,4 to 6 PM,16:00-18:00,16:00-18:00,valid,valid,True,True,True
+TS015,Deliver on Monday during the morning,10:00-12:00,10:00-12:00,valid,valid,True,True,True
+TS016,TRK1012 tomorrow afternoon please,14:00-16:00,14:00-16:00,valid,valid,True,True,True
+TS017,Reschedule TRK1028 to Friday evening,16:00-18:00,16:00-18:00,valid,valid,True,True,True
+TS018,Deliver on 25/12/2026 from 10 AM to 12 PM,10:00-12:00,10:00-12:00,valid,valid,True,True,True
+TS019,Move it to 2026-12-24 at 14:00-16:00,14:00-16:00,14:00-16:00,valid,valid,True,True,True
+TS020,Saturday 4pm-6pm suits me,16:00-18:00,16:00-18:00,valid,valid,True,True,True
+TS021,Either morning or afternoon,,,ambiguous,ambiguous,True,True,True
+TS022,Afternoon or evening is fine,,,ambiguous,ambiguous,True,True,True
+TS023,I am available in the morning or evening,,,ambiguous,ambiguous,True,True,True
+TS024,Can you deliver between 2 and 4?,,,ambiguous,ambiguous,True,True,True
+TS025,My preferred time is 10-12,,,ambiguous,ambiguous,True,True,True
+TS026,Either 10 AM to 12 PM or 4 PM to 6 PM,,,ambiguous,ambiguous,True,True,True
+TS027,Deliver between 6 PM and 4 PM,,,invalid,invalid,True,True,True
+TS028,Please schedule 16:00-14:00,,,invalid,invalid,True,True,True
+TS029,I want 25:00-26:00,,,invalid,invalid,True,True,True
+TS030,Between 2 PM and 2 PM,,,invalid,invalid,True,True,True
+TS031,Deliver from 10:75 to 12:00,,,invalid,invalid,True,True,True
+TS032,Between 13 PM and 15 PM,,,invalid,invalid,True,True,True
+TS033,Good afternoon!,,,missing,missing,True,True,True
+TS034,Good evening.,,,missing,missing,True,True,True
+TS035,Track shipment TRK1037,,,missing,missing,True,True,True
+TS036,Deliver on 2026-12-25,,,missing,missing,True,True,True
+TS037,My preferred date is 25/12/2026,,,missing,missing,True,True,True
+TS038,Yes please confirm,,,missing,missing,True,True,True
+TS039,Why has the parcel been delayed?,,,missing,missing,True,True,True
+TS040,Cancel my request,,,missing,missing,True,True,True

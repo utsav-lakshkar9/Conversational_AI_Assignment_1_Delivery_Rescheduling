@@ -1,0 +1,15 @@
+{
+  "records": 4,
+  "true_positives": 1,
+  "false_positives": 0,
+  "false_negatives": 0,
+  "support": 1,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "normalization_accuracy": 1.0,
+  "status_accuracy": 1.0,
+  "exact_value_accuracy": 1.0,
+  "passed": 4,
+  "pass_rate": 1.0
+}

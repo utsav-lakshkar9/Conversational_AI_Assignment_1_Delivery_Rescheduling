@@ -1,0 +1,3 @@
+id,category,text,expected_intent,predicted_intent,expected_entities,predicted_entities,expected_issues,predicted_issues,intent_correct,entities_correct,issues_correct,passed
+NEW004,delay,Is there a reason my parcel TRK1039 is running late?,check_delay,track_shipment,"{""delivery_date"": null, ""time_slot"": null, ""tracking_id"": ""TRK1039""}","{""delivery_date"": null, ""time_slot"": null, ""tracking_id"": ""TRK1039""}",{},{},False,True,True,False
+NEW017,out_of_scope,Could you explain how photosynthesis works?,out_of_scope,unknown,"{""delivery_date"": null, ""time_slot"": null, ""tracking_id"": null}","{""delivery_date"": null, ""time_slot"": null, ""tracking_id"": null}",{},{},False,True,True,False

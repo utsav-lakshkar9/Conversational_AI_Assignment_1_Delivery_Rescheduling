@@ -1,0 +1,14 @@
+{
+  "records": 1,
+  "intent_metrics": {
+    "accuracy": 1.0,
+    "macro_precision": 0.1,
+    "macro_recall": 0.1,
+    "macro_f1": 0.1,
+    "weighted_f1": 1.0
+  },
+  "entity_exact_match_accuracy": 1.0,
+  "issue_accuracy": 1.0,
+  "passed": 1,
+  "pass_rate": 1.0
+}

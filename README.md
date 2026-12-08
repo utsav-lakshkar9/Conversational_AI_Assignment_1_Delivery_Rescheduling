@@ -11,6 +11,33 @@
 
 ---
 
+## Quick start
+
+```bash
+git clone https://github.com/utsav-lakshkar9/Conversational_AI_Assignment_1_Delivery_Rescheduling.git
+cd Conversational_AI_Assignment_1_Delivery_Rescheduling
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-prayogshala.txt
+
+python app.py                      # start the assistant (reference date 2026-12-08)
+python app.py --debug              # also show the dialogue action for each turn
+python -m pytest tests -q          # run all tests
+```
+
+Example conversation: `Why is my parcel TRK1001 delayed?` → `yes` → `Friday afternoon` → `actually make it Saturday` → `confirm`.
+
+The synthetic data is generated for reference date 2026-12-08 (Tuesday), so weekday words resolve reproducibly (Friday = 11 Dec, Saturday = 12 Dec). Run `pytest` on the `tests/` folder only.
+
+| Module | Code | Tests |
+|---|---|---|
+| NLU | `nlu/` | `tests/test_nlu_*.py`, `tests/test_intent_*.py`, … |
+| Dialogue manager | `dialogue/` ([docs](docs/dialogue_manager.md)) | `tests/test_dialogue_manager.py` |
+| Backend | `backend/delivery_service.py`, `data/mock_backend/` | `tests/test_delivery_service.py` |
+| Response generation | `response/generator.py` | `tests/test_response_generator.py` |
+| Application | `app.py` | `tests/test_app_integration.py` |
+
+---
+
 ## 1. Project Overview
 
 The Delivery Rescheduling Assistant is a task-oriented conversational

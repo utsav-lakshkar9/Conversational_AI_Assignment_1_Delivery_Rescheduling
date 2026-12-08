@@ -60,12 +60,47 @@ python -m evaluation.nlu_supplemental_evaluation
 ```
 Use the explicit NLU test selection in README Section 24. Preserve archived V1/V2 results and the committed model. Individual demonstration should cover tracking, multi-entity rescheduling, corrections, ambiguous inputs and explicit confirmation protection.
 
+## Final Prayogshala execution (Phase 9C)
+
+Execution: 8 December 2026, 09:29:26 IST (03:59:26 UTC). Recorded source commit: `8a872de44ec1a28de212a37e93b6ac5218f8dd28`. Linux, Python 3.12.3, scikit-learn 1.9.1; dependency check passed and the original classifier loaded without retraining. The evaluation uses a fixed reference date of 2026-12-04 for reproducibility, distinct from the execution date.
+
+| Metric | Final cloud result |
+|---|---:|
+| Unit tests | 272 passed, zero failures/errors/skips |
+| Core statement coverage | 87.08% (411/472) |
+| Held-out ML / hybrid accuracy | 60.64% / 69.15% |
+| Hybrid macro F1 | 0.6635 |
+| Entity exact match / issue accuracy | 100% / 100% |
+| Regression cases | 25/25 |
+| Supplemental time-slot cases | 40/40 |
+| Supplemental conversational cases | 18/20 |
+| Mean / P95 inference latency | 1.5965 / 1.7366 ms |
+| Model loading | 5.2431 ms |
+
+Functional results reproduce the local benchmark; latency is environment-specific. The two supplemental intent errors remain: NEW004 (check_delay predicted as track_shipment) and NEW017 (out_of_scope predicted as unknown). Entities and issue handling were correct for both. No positive slots occur in the original held-out set; the separate slot benchmark covers 20 valid, six ambiguous, six invalid and eight missing cases.
+
+Reproduce in a fresh Prayogshala terminal from the repository root:
+```bash
+uv venv --python /usr/bin/python3.12 .venv
+source .venv/bin/activate
+uv pip install -r requirements-prayogshala.txt "scikit-learn==1.9.1" pip
+python -m pip check
+python -m demo.demo_nlu
+bash scripts/run_nlu_prayogshala.sh
+```
+
+Evidence:
+- [Screenshot index](screenshots/utsav/index.txt), [recording frames](screenshots/utsav/recording/), [manual screenshots](screenshots/utsav/screenshots/).
+- [Individual demonstration MP4](../demo/Utsav/Group160_NLU_Final.mp4) (detailed recording, not the combined group submission).
+- [Cloud held-out summary](../demo/Utsav/nlu-prayogshala-rlMiT3Al/heldout/evaluation_summary.json), [supplemental summary](../demo/Utsav/nlu-prayogshala-rlMiT3Al/supplemental/supplemental_summary.json), [JUnit](../demo/Utsav/nlu-prayogshala-rlMiT3Al/unit_test_results.xml), [coverage](../demo/Utsav/nlu-prayogshala-rlMiT3Al/coverage_core.json), [packages](../demo/Utsav/nlu-prayogshala-rlMiT3Al/packages.txt).
+- [Known supplemental failures](../demo/Utsav/nlu-prayogshala-rlMiT3Al/supplemental/unseen_scenario_failures.csv).
+
 ## Limitations
 Synthetic data and author-created challenge cases do not establish real-world generalization. Regression cases were used during refinement. Confidence is not calibrated. The held-out accuracy is below the proposed target. Slot syntax validation does not establish capacity or availability. NLU cannot authorize or verify transactions.
 
 ## Contribution evidence and outstanding submission items
 - [Feature branch and commit history](https://github.com/utsav-lakshkar9/Conversational_AI_Assignment_1_Delivery_Rescheduling/commits/feature/nlu-pipeline/)
-- Prayogshala execution screenshots: pending Phase 9C.
-- Final lint evidence and release tag: verify before submission.
-- Integrated conversation demonstration and video link: pending group integration.
-- AI assistance disclosure: ChatGPT assisted with planning, code/test drafting, debugging and documentation. The student must review this disclosure and confirm the actual extent of assistance and personal verification before submission.
+- Prayogshala execution, screenshots, individual video and machine-generated reports: complete and committed. The original session log is not present in the uploaded evidence.
+- Final lint evidence: not independently verified for the recorded revision; release tag remains a group submission task.
+- Integrated conversation demonstration, combined Microsoft Stream video link and faculty access: pending group integration.
+- AI assistance disclosure: ChatGPT assisted with planning, code/test drafting, debugging and documentation. Assistance also included recording preparation, automated video editing and evidence documentation. Student review and confirmation of this disclosure are required before submission.

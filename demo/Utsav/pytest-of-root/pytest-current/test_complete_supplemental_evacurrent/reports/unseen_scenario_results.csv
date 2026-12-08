@@ -1,0 +1,2 @@
+id,category,text,expected_intent,predicted_intent,expected_entities,predicted_entities,expected_issues,predicted_issues,intent_correct,entities_correct,issues_correct,passed
+QA_UNSEEN001,greeting,Hello,greeting,greeting,"{""delivery_date"": null, ""time_slot"": null, ""tracking_id"": null}","{""delivery_date"": null, ""time_slot"": null, ""tracking_id"": null}",{},{},True,True,True,True

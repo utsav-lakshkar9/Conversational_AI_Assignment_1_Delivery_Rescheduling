@@ -1,0 +1,12 @@
+{
+  "selected_model": "Multinomial Naive Bayes",
+  "confidence_threshold": 0.0,
+  "validation_macro_f1": 1.0,
+  "training_records": 8,
+  "validation_records": 4,
+  "random_seed": 42,
+  "classes": [
+    "greeting",
+    "track_shipment"
+  ]
+}

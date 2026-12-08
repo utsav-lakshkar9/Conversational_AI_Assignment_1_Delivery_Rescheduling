@@ -1,0 +1,30 @@
+Group 160 — Prayogshala evidence
+Recording frames are full, unmodified decoded frames (1920×1080). Timestamps are offsets from video start. Demo frames are chronological views, not independently verified scenario labels.
+
+01_project_introduction_00m30s.png — 00:30
+02_lab_workspace_03m40s.png — 03:40
+03_environment_gpu_timestamp_04m20s.png — 04:20
+04_repository_clone_05m20s.png — 05:20
+05_virtual_environment_setup_06m00s.png — 06:00
+06_dependency_verification_07m00s.png — 07:00
+07_dataset_examples_07m40s.png — 07:40
+08_architecture_08m40s.png — 08:40
+09_architecture_continued_09m20s.png — 09:20
+10_interactive_demo_1_10m40s.png — 10:40
+11_interactive_demo_2_11m20s.png — 11:20
+12_interactive_demo_3_12m00s.png — 12:00
+13_interactive_demo_4_12m20s.png — 12:20
+14_interactive_demo_5_13m00s.png — 13:00
+15_confirmation_guard_13m40s.png — 13:40
+16_evaluation_start_14m20s.png — 14:20
+17_tests_and_heldout_evaluation_15m00s.png — 15:00
+18_evaluation_continued_15m20s.png — 15:20
+19_supplemental_evaluation_15m40s.png — 15:40
+20_final_output_16m10s.png — 16:10
+01_model_verification_and_coverage.png — supplied screenshot: Screenshot 2026-12-08 at 9.36.36 AM.webp
+02_intent_entity_and_edge_metrics.png — supplied screenshot: Screenshot 2026-12-08 at 9.36.50 AM.webp
+03_edge_pass_and_latency.png — supplied screenshot: Screenshot 2026-12-08 at 9.37.02 AM.webp
+04_supplemental_metrics.png — supplied screenshot: Screenshot 2026-12-08 at 9.37.17 AM.webp
+05_known_failures_and_supplemental_report.png — supplied screenshot: Screenshot 2026-12-08 at 9.37.38 AM.webp
+06_verification_completed.png — supplied screenshot: Screenshot 2026-12-08 at 9.37.56 AM.webp
+07_dependency_verification.png — supplied screenshot: Screenshot 2026-12-08 at 9.38.48 AM.webp

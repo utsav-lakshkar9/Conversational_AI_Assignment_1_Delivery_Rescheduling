@@ -1,0 +1,32 @@
+[
+  {
+    "tracking_id": "TRK1001",
+    "status": "delayed",
+    "carrier": "SwiftShip (synthetic)",
+    "destination": "Kochi",
+    "delivery_date": "2026-12-09",
+    "time_slot": "10:00-12:00",
+    "delay_reason": "Heavy rain disrupted line-haul at the Mumbai hub.",
+    "latest_update": "Departed Mumbai hub after a 2-day hold."
+  },
+  {
+    "tracking_id": "TRK1002",
+    "status": "in_transit",
+    "carrier": "SwiftShip (synthetic)",
+    "destination": "Trivandrum",
+    "delivery_date": "2026-12-10",
+    "time_slot": "14:00-16:00",
+    "delay_reason": null,
+    "latest_update": "Arrived at Kochi sorting centre."
+  },
+  {
+    "tracking_id": "TRK1003",
+    "status": "delivered",
+    "carrier": "SwiftShip (synthetic)",
+    "destination": "Bengaluru",
+    "delivery_date": "2026-12-07",
+    "time_slot": "16:00-18:00",
+    "delay_reason": null,
+    "latest_update": "Delivered and signed for."
+  }
+]
